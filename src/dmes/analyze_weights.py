@@ -2,7 +2,7 @@
 from actual greedy generation on the first N pilot examples per benchmark.
 
 python -m dmes.analyze_weights --tag OURS --seed 42 --n 100
-Writes results/router_weights_by_layer.csv and results/router_weights_by_position.csv
+Writes results/round1/router_weights_by_layer.csv and results/round1/router_weights_by_position.csv
 """
 import argparse
 import csv
@@ -35,7 +35,6 @@ def main():
             m.weight_log = []
             chunk = recs[i:i + a.bs]
             outs, _ = generate_batch(m, tok, chunk, dom, MAX_NEW[dom])
-            P = max(len(tok(r["prompt"], add_special_tokens=False)["input_ids"]) for r in chunk)
             ntok = torch.tensor([o["n_gen_tokens"] for o in outs], device="cuda")
             for step_i, (l, w, pos) in enumerate(m.weight_log):
                 w = w.float()
@@ -71,9 +70,10 @@ def main():
                            **{f"w_{n}": float(x) / max(c, 1) for n, x in zip(names, s)}})
         print(dom, [r for r in rows_l if r["domain"] == dom], flush=True)
     m.weight_log = None
-    RESULTS.mkdir(exist_ok=True)
+    out = RESULTS / "round1"
+    out.mkdir(parents=True, exist_ok=True)
     for fn, rows in (("router_weights_by_layer.csv", rows_l), ("router_weights_by_position.csv", rows_p)):
-        with open(RESULTS / fn, "w", newline="") as f:
+        with open(out / fn, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
             w.writeheader()
             w.writerows(rows)

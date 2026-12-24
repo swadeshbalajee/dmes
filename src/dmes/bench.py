@@ -19,7 +19,7 @@ from transformers import AutoTokenizer
 
 from .common import load_split
 from .engine import KVCache
-from .paths import RESULTS, RUNS, SMALL, snapshot
+from .paths import RUNS, SMALL, snapshot
 from .registry import build, spec
 
 

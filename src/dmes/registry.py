@@ -1,6 +1,5 @@
 """Method registry: experiment tag -> constructed Method on a loaded stack. Configs live in configs/methods.json."""
 import json
-from pathlib import Path
 
 import torch
 

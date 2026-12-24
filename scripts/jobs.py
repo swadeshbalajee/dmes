@@ -77,13 +77,7 @@ def dev_tune():
     jobs = []
     for t, s in METHODS.items():
         if s.get("tune_group"):
-            deps = []
-            if s["kind"] == "expertsteer":
-                deps = ["expertsteer_fit"]
-            if s["kind"] == "finesteer":
-                deps = ["finesteer_fit_s42"]
-            j = ev(t, "dev", deps=[])
-            j["deps"] = []          # offline artefacts are checked via markers below
+            j = ev(t, "dev")        # offline artefacts are checked via marker_deps
             j["marker_deps"] = {"expertsteer": "runs/expertsteer/vectors.pt",
                                 "finesteer": "runs/finesteer/mose_s42.pt"}.get(s["kind"])
             jobs.append(j)
@@ -126,11 +120,7 @@ def evals(split, seeds=(42,), tags=None, domains=DOMS4):
         s = METHODS[t]
         learned = s.get("trained") or t.startswith(("B4_", "B6_", "B11_"))
         for sd in (seeds if learned else (42,)):
-            deps = []
-            if s.get("trained") and t != "B17_prompt_router":
-                deps = [f"train_{t}_s{sd}"]
-            j = ev(t, split, sd, domains=domains)
-            j["deps"] = []
+            j = ev(t, split, sd, domains=domains)   # training outputs are checked via marker_deps
             j["marker_deps"] = {"B4_mt1p5b": f"runs/multitask/1p5b_s{sd}/DONE",
                                 "B6_mt7b": f"runs/multitask/7b_s{sd}/DONE",
                                 "B17_prompt_router": f"runs/train/B17_prompt_router_s{sd}/DONE"}.get(
@@ -222,9 +212,7 @@ def r2_tags(group):
     return [t for t, s in METHODS.items() if s.get("dev_group") == group]
 
 
-PHASES.update({
-    "r2_dev": lambda: _dmes_train_eval(r2_tags("r2")),
-})
+PHASES["r2_dev"] = lambda: _dmes_train_eval(r2_tags("r2"))
 
 
 def fresh_baselines():
@@ -235,7 +223,6 @@ def fresh_baselines():
 
 
 PHASES["fresh_baselines"] = fresh_baselines
-PHASES["r2b_dev"] = lambda: _dmes_train_eval([t for t, s in METHODS.items() if s.get("r2b")])
 PHASES["dev_baselines_all"] = lambda: evals("dev", (42,), tags=["B5_base7b", "B6_mt7b", "B4_mt1p5b", "B7_oracle", "B9_mixie",
                                                              "B13_calm", "B14_nmusk_sft", "B16_learned_prob",
                                                              "B17_prompt_router", "B18_final_mix"], domains=DOMS3)
@@ -260,4 +247,3 @@ def r2_eval(split):
 PHASES.update({"r2_seeds": r2_seeds, "r2_test": lambda: r2_eval("test"), "r2_fresh": lambda: r2_eval("fresh"),
                "r2_bench": lambda: [J(f"bench_{t}", f"$PY -m dmes.bench --tag {t}", f"runs/bench/{t}_s42.json", mem=24)
                                     for t in ["OURS2"] + _r2_abl()]})
-PHASES["r2c_dev"] = lambda: _dmes_train_eval([t for t, s in METHODS.items() if s.get("r2c")])

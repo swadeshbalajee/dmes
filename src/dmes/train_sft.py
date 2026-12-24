@@ -6,7 +6,6 @@ math_router_train,code_router_train,med_router_train --out runs/multitask/1p5b_s
 """
 import argparse
 import json
-import os
 import time
 from pathlib import Path
 

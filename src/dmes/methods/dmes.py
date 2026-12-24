@@ -96,7 +96,7 @@ class DMES(Method):
     def router_for(self, l):
         return self.router if self.shared else self.routers[str(l)]
 
-    def streams(self, ref_depth=None):
+    def streams(self):
         dep = self.lmax + 1
         return [Stream("ref", None, dep)] + [Stream(e, e, dep) for e in self.experts]
 

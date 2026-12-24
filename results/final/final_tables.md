@@ -113,8 +113,8 @@ Difference in macro accuracy (pp), paired over examples using seed-averaged corr
 |---|---|---|---|---|---|---|
 | Full method (seed 42) | 77.4 | 25.4 | 46.2 | 49.7 | 41.2 | – |
 | Uniform weights, no training | 75.8 | 26.3 | 40.0 | 47.4 | 38.5 | -2.3 |
-| Router without RMS-norm inputs | 76.4 | 28.9 | 43.8 | 49.7 | 40.0 | +0.0 |
-| Static (input-independent) weights | 65.0 | 24.6 | 20.4 | 36.7 | 30.6 | -13.0 |
+| Interpolate raw expert states (no differences) | 76.4 | 28.9 | 43.8 | 49.7 | 40.0 | +0.0 |
+| Static mean deltas (not input-specific) | 65.0 | 24.6 | 20.4 | 36.7 | 30.6 | -13.0 |
 | Single layer (20) instead of 19-21 | 77.8 | 30.7 | 41.4 | 50.0 | 39.8 | +0.3 |
 | Drop math expert | 60.4 | 26.3 | 46.6 | 44.4 | 37.1 | -5.2 |
 | Drop code expert | 78.4 | 25.4 | 45.8 | 49.9 | 41.2 | +0.2 |

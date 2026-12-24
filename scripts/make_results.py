@@ -1,7 +1,7 @@
 """Aggregate every evaluation into paper tables, statistics and figures (Phase 10).
 
 Reads runs/eval/<tag>_s<seed>/<split>/<domain>.jsonl (per-example) and summaries, runs/bench, runs/tf_nll,
-runs/train/*/train_log.jsonl, configs/*. Writes results/*.csv, *.tex, figures/*.pdf|png, per-example copies.
+runs/train/*/train_log.jsonl, configs/*. Writes results/round1/*.csv, *.tex, figures/*.pdf|png, per-example copies.
 Missing results are reported as missing (never imputed).
 """
 import csv
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / "results"
+RES = ROOT / "results" / "round1"
 FIG = RES / "figures"
 EV = ROOT / "runs" / "eval"
 M = json.load(open(ROOT / "configs" / "methods.json"))

@@ -1,6 +1,5 @@
 """Shared training utilities: data loading, tokenisation, domain-balanced batching, loss, checkpoints."""
 import json
-import math
 import os
 import random
 import time
@@ -142,7 +141,3 @@ def init_wandb(project, name, config, out_dir):
     except Exception as e:  # logging failure must not kill training; it is recorded
         print(f"[wandb] disabled: {e!r}")
         return None
-
-
-def gpu_hours(seconds):
-    return seconds / 3600.0

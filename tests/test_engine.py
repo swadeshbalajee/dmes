@@ -1,6 +1,5 @@
 """Correctness tests for the shared engine and the proposed method (spec section 12)."""
 import copy
-import json
 
 import pytest
 import torch
@@ -24,7 +23,7 @@ def batch_of(tok, texts, stack, completions=None):
     return collate_right(exs, tok.eos_token_id, stack.device), recs
 
 
-def hf_logits(stack, b, peft_path=None):
+def hf_logits(stack, b):
     m = stack.hf
     with torch.no_grad():
         return m(input_ids=b["input_ids"], attention_mask=b["valid"].long(), position_ids=b["pos"]).logits.float()

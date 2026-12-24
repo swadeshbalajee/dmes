@@ -34,7 +34,7 @@ NAME = dict(mr.DISPLAY)
 NAME.update({"OURS": "DMES round 1 (full-sequence steering)", "OURS2": "**DMES-PO (ours, final)**",
              "B8": "B8 Task arithmetic (merge)"})
 ABL = [("OURS2", "Full method (seed 42)"), ("R2A_uniform", "Uniform weights, no training"),
-       ("R2A_raw", "Router without RMS-norm inputs"), ("R2A_static", "Static (input-independent) weights"),
+       ("R2A_raw", "Interpolate raw expert states (no differences)"), ("R2A_static", "Static mean deltas (not input-specific)"),
        ("R2A_single", "Single layer (20) instead of 19-21"), ("R2A_no_math", "Drop math expert"),
        ("R2A_no_code", "Drop code expert"), ("R2A_no_med", "Drop med expert"),
        ("A8_prompt_only", "Round-1 router, prompt-only at inference (no retrain)")]

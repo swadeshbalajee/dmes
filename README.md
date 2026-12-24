@@ -38,7 +38,9 @@ The repository contains the complete pipeline:
 | `configs/` | `methods.json` (every method), `selections.json`, `baseline_lock.json`, `frozen_method.json`, `frozen_method_r2.json` |
 | `data/splits/` | prepared splits + `manifest.json` (sha256) |
 | `runs/` | checkpoints, evaluation outputs (per-example JSONL), training logs, benchmarks |
-| `results/` | final tables, figures, per-example predictions, experiment report |
+| `results/final/` | final (round-2) tables: main, significance, ablations, efficiency, dev selection |
+| `results/round1/` | round-1 tables, figures, router analysis |
+| `results/experiment_report.md` | full write-up of both rounds |
 | `tests/` | correctness tests (engine equivalence, zero-delta identity, merge exactness, caching, scorers, sandbox) |
 
 ## Quick start
@@ -56,7 +58,7 @@ source scripts/env.sh
 $PY -m pytest -q tests/                              # must pass first
 $PY scripts/orchestrate.py experts dev_matrix        # any phase names from scripts/jobs.py
 $PY -m dmes.run_eval --tag OURS --split test --seed 42
-$PY scripts/make_results.py test                     # round-1 tables in results/
+$PY scripts/make_results.py test                     # round-1 tables in results/round1/
 $PY scripts/final_table.py                           # final tables in results/final/
 ```
 

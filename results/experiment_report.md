@@ -1,6 +1,6 @@
 # Experiment report: Dynamic Multi-Expert Activation Steering (DMES)
 
-All numbers come from files in `results/` and `runs/`, which were produced by `scripts/make_results.py`. Accuracies use real greedy generation on the full test sets:
+Round-1 numbers (§1–8) come from `results/round1/` (`scripts/make_results.py`); round-2 numbers (§9) come from `results/final/` (`scripts/final_table.py`). Accuracies use real greedy generation on the full test sets:
 
 | Benchmark | Role | Items |
 |---|---|---|
@@ -9,7 +9,7 @@ All numbers come from files in `results/` and `runs/`, which were produced by `s
 | MedMCQA validation, used as the locked test set | trained domain | 4183 |
 | FinQA test, numeric accuracy | held-out domain | 1105 eligible |
 
-"Macro" is the mean over the three trained domains. Learned methods report mean ± std over seeds 42/123/456. Differences are percentage points (pp), from paired bootstraps with 10 000 resamples on identical items (`results/statistical_tests.csv`).
+"Macro" is the mean over the three trained domains. Learned methods report mean ± std over seeds 42/123/456. Differences are percentage points (pp), from paired bootstraps with 10 000 resamples on identical items (`results/round1/statistical_tests.csv`).
 
 ## 1. Summary
 
@@ -132,7 +132,7 @@ Example-specific deltas carry information beyond a domain direction. The router 
 * DMES is −20.4 pp macro below B6 [−21.6, −19.1] and −22.6 pp below the 7B base model. On FinQA the 7B *base* model (62.4) beats even the 7B multitask model (35.7).
 * Composition of 1.5B experts is not a substitute for a 4.7× larger model on these benchmarks.
 
-**Compute-aware comparison** (`results/efficiency_results.csv`, figure `accuracy_vs_compute`; 512-token prompt and 128 generated tokens).
+**Compute-aware comparison** (`results/round1/efficiency_results.csv`, figure `accuracy_vs_compute`; 512-token prompt and 128 generated tokens).
 
 | Method | analytic GFLOPs/token | tok/s (bs 16) | peak GB (bs 16) | KV GB (bs 16) | stored params |
 |---|---|---|---|---|---|
@@ -224,7 +224,7 @@ Results (full tables in `results/final/final_tables.md`):
 * **MedMCQA no longer collapses:** 46.5 on fresh vs 32.7 for round 1.
 * **Efficiency:** decoding takes 34.6 ms/token at bs1, close to the base model's 31.6 and well below round 1's 86.7.
 * **Ablations:**
-  * Static weights collapse (−13.0), so input dependence is necessary.
+  * Static mean deltas collapse (−13.0), so input-specific expert signals are necessary.
   * The math expert (−5.2) and the med expert (−9.4) matter; the code expert does not (+0.2).
-  * A single layer and a router without RMS-normed inputs match the full method, and uniform untrained mixing is −2.3. The main source of gain is prompt-only multi-expert steering rather than fine-grained routing.
+  * A single layer and raw-state interpolation match the full method, and uniform untrained mixing is −2.3. The main source of gain is prompt-only multi-expert steering rather than fine-grained routing.
 * **Still behind Qwen2.5-7B** by about 15 pp. On FinQA it trails the untuned base model, as all SFT-based 1.5B models do.

@@ -6,7 +6,6 @@ Each program is run inside `unshare -rn` (new user+network namespace: no network
 explicitly: pass / wrong_answer / runtime_error / timeout / compile_error / no_code / harness_error.
 """
 import json
-import os
 import subprocess
 import sys
 import tempfile

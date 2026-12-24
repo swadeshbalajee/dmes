@@ -179,7 +179,7 @@ class ActivationComm(Method):
 
     def step(self, state, ids, pos, kv, write_at, maxlen, is_prefill):
         uc = state.get("use_cache", True)
-        hook = None
+        hook = None                                   # decode steps: receiver runs unmodified
         if is_prefill:
             P = state["prompt_len"]
             with torch.no_grad():

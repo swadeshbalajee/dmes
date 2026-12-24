@@ -681,7 +681,6 @@
    "norm_preserve": true
   },
   "dev_group": "r2",
-  "r2b": true,
   "desc": "round 2: full decode-time steering + norm preservation, layers 19-21, prompt-level routing"
  },
  "R2_decay16_prompt": {
@@ -698,7 +697,6 @@
    "decode_tau": 16.0
   },
   "dev_group": "r2",
-  "r2b": true,
   "desc": "round 2: decode-time strength decays exp(-(k+1)/16), layers 19-21, prompt-level routing"
  },
  "R2_decay64_prompt": {
@@ -715,7 +713,6 @@
    "decode_tau": 64.0
   },
   "dev_group": "r2",
-  "r2b": true,
   "desc": "round 2: decode-time strength decays exp(-(k+1)/64), layers 19-21, prompt-level routing"
  },
  "R2_decay64_np_prompt": {
@@ -733,7 +730,6 @@
    "norm_preserve": true
   },
   "dev_group": "r2",
-  "r2b": true,
   "desc": "round 2: decay tau=64 + norm preservation, layers 19-21, prompt-level routing"
  },
  "R2_decay16_tok": {
@@ -750,7 +746,6 @@
    "decode_tau": 16.0
   },
   "dev_group": "r2",
-  "r2b": true,
   "desc": "round 2: token-level routing, decay tau=16, layers 19-21, token-level routing"
  },
  "R2_po_np_prompt": {
@@ -768,7 +763,6 @@
    "norm_preserve": true
   },
   "dev_group": "r2",
-  "r2b": true,
   "desc": "round 2: prompt-only + norm preservation, layers 19-21, prompt-level routing"
  },
  "R2_po_w1820": {
@@ -785,7 +779,6 @@
    "prompt_only": true
   },
   "dev_group": "r2",
-  "r2c": true,
   "desc": "round 2: prompt-only steering, layers [18, 19, 20], prompt-level routing "
  },
  "R2_po_w2022": {
@@ -802,7 +795,6 @@
    "prompt_only": true
   },
   "dev_group": "r2",
-  "r2c": true,
   "desc": "round 2: prompt-only steering, layers [20, 21, 22], prompt-level routing "
  },
  "R2_po_w1721": {
@@ -821,7 +813,6 @@
    "prompt_only": true
   },
   "dev_group": "r2",
-  "r2c": true,
   "desc": "round 2: prompt-only steering, layers [17, 18, 19, 20, 21], prompt-level routing "
  },
  "R2_po_late_shared": {
@@ -839,7 +830,6 @@
    "shared": true
   },
   "dev_group": "r2",
-  "r2c": true,
   "desc": "round 2: prompt-only steering, layers [19, 20, 21], prompt-level routing {'shared': True}"
  },
  "R2_po_late_scale": {
@@ -857,7 +847,6 @@
    "learn_scale": true
   },
   "dev_group": "r2",
-  "r2c": true,
   "desc": "round 2: prompt-only steering, layers [19, 20, 21], prompt-level routing {'learn_scale': True}"
  },
  "OURS2": {

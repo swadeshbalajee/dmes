@@ -8,7 +8,6 @@ All data: router-train split only (1,500 = 500/domain). FinQA never used.
 """
 import argparse
 import json
-import math
 import time
 
 import numpy as np
@@ -245,7 +244,6 @@ def prompt_router_data():
 
 
 def prompt_router(a):
-    from .methods.baselines import PromptRouter
     cache = RUNS / "prompt_router_data.pt"
     if not cache.exists():
         f, ll, doms = prompt_router_data()

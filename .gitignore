@@ -2,7 +2,7 @@
 data/
 runs/
 logs/
-results/per_example_predictions/
+results/round1/per_example_predictions/
 wandb/
 **/wandb/
 *.pt

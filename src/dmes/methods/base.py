@@ -8,7 +8,6 @@
 
 Decoding (greedy, stop rules, budgets) is implemented ONCE in dmes.generate for all methods.
 """
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
@@ -18,7 +17,6 @@ from ..engine import KVCache, Stack, run_receiver
 
 class Method(nn.Module):
     name = "method"
-    full_prefix_ok = True        # supports use_cache=False (recompute full prefix each step)
 
     def __init__(self, stack: Stack):
         super().__init__()

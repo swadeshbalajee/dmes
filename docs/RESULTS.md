@@ -37,11 +37,11 @@ All final tables (main results, significance, ablations, efficiency and dev sele
    * MedMCQA: no longer collapses (46.5 vs 32.7 in round 1); it ties multitask LoRA.
 4. **Why round 2 works:** steering only the prompt removes the decode-time degeneration (repetition loops) seen in round 1. This matches fixes reported in the literature (PrOSV, ReFT, CAST). On dev, the less steering there was at decode time, the better the result: prompt-only > decaying strength > full sequence.
 5. **Ablations** (seed 42, fresh macro; the full method scores 49.7):
-   * Input-dependent weights are essential: static weights drop to 36.7.
+   * Input-specific expert deltas are essential: replacing them with fixed mean deltas (static) drops the score to 36.7.
    * The math expert (−5.2) and the med expert (−9.4) both matter.
    * The code expert contributes nothing (+0.2).
-   * A single layer (+0.3) or a router without RMS-normed inputs (0.0) works as well as the full design, and untrained uniform mixing gets close (−2.3).
-   * So most of the benefit comes from prompt-only multi-expert steering, not from fine-grained routing.
+   * A single layer (+0.3) matches three layers, and interpolating raw expert states matches adding differences (0.0). Untrained uniform mixing gets close (−2.3).
+   * So most of the benefit comes from prompt-only steering with per-input expert signals, not from fine-grained routing or the delta parameterisation.
 6. **Efficiency:**
    * Decoding runs near base speed: 34.6 vs 31.6 ms/token at bs1, and 339 tok/s at bs16. That is 2.4× faster than MIXIE and 4× faster than CALM, with 2.36 M trainable parameters.
    * The cost is a slower first token (0.156 s vs 0.034 s), because the experts process the prompt.

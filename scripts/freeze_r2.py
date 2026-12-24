@@ -11,7 +11,6 @@ sel = json.load(open(ROOT / "configs" / "selections.json"))
 chosen = sel["r2"]["chosen"]
 base = json.loads(json.dumps(M[chosen]))
 base.pop("dev_group", None)
-base.pop("r2b", None)
 args = base["args"]
 json.dump({"time": time.strftime("%Y-%m-%d %H:%M:%S"), "chosen_dev_tag": chosen, "config": base,
            "selection": sel["r2"], "seeds": [42, 123, 456],

@@ -11,7 +11,6 @@ HF_HUB = Path(os.environ.get("HF_HUB_CACHE", Path.home() / ".cache/huggingface/h
 
 SMALL = "Qwen/Qwen2.5-1.5B"
 LARGE = "Qwen/Qwen2.5-7B"
-DOMAINS = ["math", "code", "med"]           # trained domains (E1,E2,E3)
 BENCH = {"math": "gsm8k", "code": "apps", "med": "medmcqa", "finqa": "finqa"}
 MAX_SEQ = 2048
 # generation bound per benchmark (identical for all methods); training completions longer than this are filtered

@@ -38,5 +38,16 @@ $ORCH pilot_ours ablations test_baselines test_ours
 $ORCH bench
 $PY -m dmes.analyze_weights --tag OURS --seed 42 --n 100 --bs 10   # router-weight analysis (pilot, by domain/layer/position)
 
-# Phase 10: reports
-$PY scripts/make_results.py
+# Phase 10: round-1 reports (results/round1/)
+$PY scripts/make_results.py test
+
+# Round 2: prompt-only steering (docs/round2_literature.md). Dev-only selection, then confirmation on a fresh,
+# decontaminated split built from never-used data (plus the original test sets, seen at the end of round 1).
+[ -f data/splits/math_fresh.jsonl ] || $PY scripts/make_fresh.py
+$ORCH r2_dev dev_baselines_all
+$PY scripts/select_configs.py r2
+$PY scripts/freeze_r2.py                 # writes configs/frozen_method_r2.json, adds OURS2 + R2A_* ablations
+$ORCH r2_seeds
+$ORCH fresh_baselines r2_fresh r2_test
+$ORCH r2_bench
+$PY scripts/final_table.py               # results/final/
