@@ -1,0 +1,87 @@
+{
+ "time": "2026-12-20 01:40:01",
+ "chosen_dev_tag": "DMES_late_prompt",
+ "config": {
+  "kind": "dmes",
+  "trained": true,
+  "lr": 0.001,
+  "args": {
+   "layers": [
+    19,
+    20,
+    21
+   ],
+   "routing": "prompt"
+  },
+  "dev_group": "router",
+  "desc": "ours, late window, prompt-level routing, independent routers"
+ },
+ "seeds": [
+  42,
+  123,
+  456
+ ],
+ "selection": {
+  "window": {
+   "chosen": "DMES_late_tok",
+   "dev": {
+    "DMES_mid_tok": {
+     "math": 0.75,
+     "code": 0.235,
+     "med": 0.25,
+     "macro": 0.4116666666666666
+    },
+    "DMES_early_tok": {
+     "math": 0.775,
+     "code": 0.245,
+     "med": 0.28,
+     "macro": 0.43333333333333335
+    },
+    "DMES_late_tok": {
+     "math": 0.72,
+     "code": 0.255,
+     "med": 0.365,
+     "macro": 0.4466666666666666
+    }
+   },
+   "criterion": "max macro dev acc; tiebreak inference cost",
+   "time": "2026-12-20 00:54:42"
+  },
+  "final": {
+   "chosen": "DMES_late_prompt",
+   "dev": {
+    "DMES_late_tok": {
+     "math": 0.72,
+     "code": 0.255,
+     "med": 0.365,
+     "macro": 0.4466666666666666
+    },
+    "DMES_late_shared": {
+     "math": 0.72,
+     "code": 0.25,
+     "med": 0.375,
+     "macro": 0.4483333333333333
+    },
+    "DMES_late_prompt": {
+     "math": 0.725,
+     "code": 0.275,
+     "med": 0.37,
+     "macro": 0.4566666666666667
+    }
+   },
+   "criterion": "max macro dev acc; tiebreak inference cost",
+   "time": "2026-12-20 01:39:56"
+  }
+ },
+ "protocol": {
+  "decoding": "greedy",
+  "max_new": {
+   "math": 400,
+   "code": 768,
+   "med": 320,
+   "finqa": 400
+  },
+  "test_sets": "GSM8K test, APPS intro test, MedMCQA validation, FinQA test (held-out)",
+  "expert_seed": 42
+ }
+}

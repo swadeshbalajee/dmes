@@ -1,0 +1,25 @@
+\begin{table*}[t]\centering\small
+\caption{Greedy test accuracy (\%). Learned methods: mean$\pm$std over seeds 42/123/456. Macro = mean of GSM8K, APPS, MedMCQA. FinQA is a held-out domain (numeric answer accuracy). Tokens/s and peak VRAM: batch 16, 512-token prompts, 128 generated tokens, shared A100.}
+\begin{tabular}{lrrcccc|c|rr}\toprule
+Method & Stored & Trainable & GSM8K & APPS & MedMCQA & Macro & FinQA & Tok/s & VRAM (GB)\\\midrule
+B0 Qwen2.5-1.5B base & 1.54B & 0 & 47.8 & 18.7 & 17.5 & 28.0 & 33.7 & 482 & 3.8 \\
+B1 Math LoRA & 1.56B & 18.5M & 57.9 & 16.2 & 39.4 & 37.9 & 21.0 & 247 & 3.9 \\
+B2 Code LoRA & 1.56B & 18.5M & 54.1 & 14.7 & 11.7 & 26.8 & 19.1 & 239 & 3.9 \\
+B3 Med LoRA & 1.56B & 18.5M & 57.8 & 17.7 & 40.1 & 38.5 & 20.5 & 260 & 3.9 \\
+B4 1.5B multitask LoRA & 1.56B & 18.5M & 58.0$\pm$1.3 & 14.7$\pm$0.5 & 41.5$\pm$0.5 & 38.1$\pm$0.6 & 22.0$\pm$0.8 & 229 & 4.0 \\
+B5 Qwen2.5-7B base & 7.62B & 0 & 83.1 & 37.1 & 54.6 & 58.3 & 62.4 & 449 & 15.9 \\
+B6 7B multitask LoRA & 7.66B & 40.4M & 75.8$\pm$0.6 & 36.8$\pm$0.8 & 55.5$\pm$0.3 & 56.0$\pm$0.4 & 35.7$\pm$2.8 & 251 & 16.3 \\
+B7 Oracle domain selection & 1.60B & 0 & 57.9 & 14.9 & 40.1 & 37.6 & 21.0 & 239 & 3.9 \\
+B8 Task arithmetic & 1.60B & 0 & 60.8 & 15.7 & 38.1 & 38.2 & 21.4 & 245 & 4.0 \\
+B9 MIXIE (adapted) & 1.60B & 1.2M & 61.7$\pm$0.1 & 15.4$\pm$0.2 & 39.7$\pm$0.5 & 38.9$\pm$0.2 & 21.7$\pm$0.7 & 143 & 6.7 \\
+B10 ExpertSteer (adapted) & 1.60B & 0 & 56.3 & 18.8 & 12.2 & 29.1 & 31.4 & 478 & 3.8 \\
+B11 FineSteer (adapted) & 1.61B & 0 & 49.4$\pm$0.6 & 15.9$\pm$0.1 & 27.6$\pm$0.4 & 30.9$\pm$0.1 & 24.1$\pm$0.9 & 429 & 3.8 \\
+B12 Activation comm. & 1.60B & 0 & 62.6 & 18.7 & 21.9 & 34.4 & 27.9 & 429 & 3.8 \\
+B13 CALM (adapted) & 1.85B & 247.8M & 60.1$\pm$0.9 & 16.0$\pm$0.4 & 40.5$\pm$1.2 & 38.9$\pm$0.2 & 22.6$\pm$1.3 & 84 & 7.2 \\
+B14 n-Musketeers-SFT & 1.61B & 6.6M & 60.3$\pm$1.0 & 15.2$\pm$0.6 & 42.6$\pm$0.8 & 39.4$\pm$0.5 & 21.6$\pm$1.7 & 276 & 5.1 \\
+B15 Uniform prob. mix & 1.60B & 0 & 62.2 & 16.2 & 31.9 & 36.8 & 21.6 & 135 & 5.8 \\
+B16 Learned prob. mix & 1.60B & 590K & 59.1$\pm$0.4 & 15.6$\pm$0.3 & 40.1$\pm$0.5 & 38.3$\pm$0.2 & 21.3$\pm$0.2 & 137 & 5.9 \\
+B17 Prompt-level router & 1.60B & 197K & 57.9$\pm$0.0 & 14.8$\pm$0.1 & 40.1$\pm$0.0 & 37.6$\pm$0.0 & 20.4$\pm$1.3 & 259 & 3.9 \\
+B18 Token-level hidden mix & 1.60B & 787K & 61.7$\pm$0.2 & 15.3$\pm$0.1 & 39.1$\pm$0.4 & 38.7$\pm$0.1 & 21.7$\pm$0.3 & 143 & 6.7 \\
+DMES (ours) & 1.60B & 2.4M & 62.4$\pm$0.4 & 16.3$\pm$0.6 & 28.3$\pm$0.0 & 35.7$\pm$0.3 & 20.5$\pm$0.5 & 154 & 6.5 \\
+\bottomrule\end{tabular}\end{table*}

@@ -1,0 +1,19 @@
+# large / regenerable artifacts
+data/
+runs/
+logs/
+results/per_example_predictions/
+wandb/
+**/wandb/
+*.pt
+*.safetensors
+*.bin
+__pycache__/
+*.pyc
+.pytest_cache/
+*.running
+*.done
+# secrets (never commit)
+.env
+*.secrets
+.dmes_secrets

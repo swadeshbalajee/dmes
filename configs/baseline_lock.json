@@ -1,0 +1,432 @@
+{
+ "time": "2026-12-20 00:14:29",
+ "baselines": {
+  "B0_base": {
+   "config_sha256": "67d3a937850d76c868dbd18928cd56dd81f499b98fea83301aa7a65da055e838",
+   "config": {
+    "kind": "single",
+    "desc": "Qwen2.5-1.5B base"
+   },
+   "pilot_s42": {
+    "math": 0.456,
+    "code": 0.214,
+    "med": 0.178,
+    "finqa": 0.316
+   }
+  },
+  "B1_math": {
+   "config_sha256": "ea9c38b48adb9db32020268c18398f25d3acfafb36d06a0fc45d27d067dad054",
+   "config": {
+    "kind": "single",
+    "adapter": "math",
+    "desc": "math LoRA expert"
+   },
+   "pilot_s42": {
+    "math": 0.596,
+    "code": 0.172,
+    "med": 0.42,
+    "finqa": 0.224
+   }
+  },
+  "B2_code": {
+   "config_sha256": "98038b1600df96a130e51a318dfa5a06e67f63e414d3f811e30637e50aaf9121",
+   "config": {
+    "kind": "single",
+    "adapter": "code",
+    "desc": "code LoRA expert"
+   },
+   "pilot_s42": {
+    "math": 0.536,
+    "code": 0.188,
+    "med": 0.134,
+    "finqa": 0.204
+   }
+  },
+  "B3_med": {
+   "config_sha256": "e440c10f94349cbbfa20c2554d78d8f4888dc61bc40321626e6b6b22eff68af5",
+   "config": {
+    "kind": "single",
+    "adapter": "med",
+    "desc": "medical LoRA expert"
+   },
+   "pilot_s42": {
+    "math": 0.598,
+    "code": 0.198,
+    "med": 0.438,
+    "finqa": 0.206
+   }
+  },
+  "B4_mt1p5b": {
+   "config_sha256": "98c9b71277d44fa8f46bcb1ccc81395522284f44c59ec08712dac12f9f64ef3d",
+   "config": {
+    "kind": "single",
+    "adapter": "mt",
+    "adapter_path": "multitask/1p5b_s{seed}/adapter",
+    "desc": "1.5B multitask LoRA (6000 ex)"
+   },
+   "pilot_s42": {
+    "math": 0.608,
+    "code": 0.19,
+    "med": 0.45,
+    "finqa": 0.224
+   }
+  },
+  "B5_base7b": {
+   "config_sha256": "8dad5111c606639e256d8d31ed32ecf4751cad79d59592aab8ff34419b9b851c",
+   "config": {
+    "kind": "single",
+    "model": "7b",
+    "needs_experts": false,
+    "desc": "Qwen2.5-7B base"
+   },
+   "pilot_s42": {
+    "math": 0.832,
+    "code": 0.384,
+    "med": 0.548,
+    "finqa": 0.642
+   }
+  },
+  "B6_mt7b": {
+   "config_sha256": "f55fb5ff904710bae81d7af0ea8fca289eb33b531f1168a2072ea6cf3288927b",
+   "config": {
+    "kind": "single",
+    "model": "7b",
+    "needs_experts": false,
+    "adapter": "mt7",
+    "adapter_path": "multitask/7b_s{seed}/adapter",
+    "desc": "7B multitask LoRA (6000 ex)"
+   },
+   "pilot_s42": {
+    "math": 0.744,
+    "code": 0.398,
+    "med": 0.524,
+    "finqa": 0.398
+   }
+  },
+  "B7_oracle": {
+   "config_sha256": "bc20405ef89641e22fc591465c3b58fe3ef670c45ea5bcf446dd37a538eb289c",
+   "config": {
+    "kind": "oracle",
+    "map": {
+     "math": "math",
+     "code": "code",
+     "med": "med",
+     "finqa": "math"
+    },
+    "desc": "domain-metadata expert selection (FinQA->math declared a priori)"
+   },
+   "pilot_s42": {
+    "math": 0.596,
+    "code": 0.188,
+    "med": 0.438,
+    "finqa": 0.224
+   }
+  },
+  "B9_mixie": {
+   "config_sha256": "33c860f7d39a294e519320533f3eda230bddd118f6cc5826a46b48412854f02e",
+   "config": {
+    "kind": "mixie",
+    "trained": true,
+    "lr": 7e-05,
+    "wd": 0.1,
+    "desc": "MIXIE (adapted): learned token-level log-linear logit fusion"
+   },
+   "pilot_s42": {
+    "math": 0.622,
+    "code": 0.192,
+    "med": 0.428,
+    "finqa": 0.228
+   }
+  },
+  "B13_calm": {
+   "config_sha256": "a3a28d453ab69065d6cb353151f6dda69e4355d32fdf8c249979c66ea8f04f9a",
+   "config": {
+    "kind": "calm",
+    "trained": true,
+    "lr": 0.0001,
+    "desc": "CALM (adapted): cross-attention to 3 experts every 4th layer"
+   },
+   "pilot_s42": {
+    "math": 0.622,
+    "code": 0.182,
+    "med": 0.402,
+    "finqa": 0.242
+   }
+  },
+  "B14_nmusk_sft": {
+   "config_sha256": "fc2bff40299ba49d763fe79e2ec046bd4cfefa32e62e9fbb155467a05ebc834c",
+   "config": {
+    "kind": "nmusk",
+    "trained": true,
+    "lr": 0.0001,
+    "wd": 0.01,
+    "desc": "n-Musketeers-SFT (adapted from GRPO)"
+   },
+   "pilot_s42": {
+    "math": 0.61,
+    "code": 0.164,
+    "med": 0.444,
+    "finqa": 0.226
+   }
+  },
+  "B15_uniform_prob": {
+   "config_sha256": "0b084077d65526880aef8aef5c62a4d7129d83701305d301662a9c21ad6e09bb",
+   "config": {
+    "kind": "prob_mix",
+    "learned": false,
+    "desc": "uniform mixture of expert output probabilities"
+   },
+   "pilot_s42": {
+    "math": 0.62,
+    "code": 0.19,
+    "med": 0.33,
+    "finqa": 0.226
+   }
+  },
+  "B16_learned_prob": {
+   "config_sha256": "747a96b5745e7e9154ffc3649e80cc5e09e4ef45e31dffe26871931d6dd385e0",
+   "config": {
+    "kind": "prob_mix",
+    "learned": true,
+    "trained": true,
+    "lr": 0.001,
+    "desc": "token-level learned mixture of expert output probabilities (SFT)"
+   },
+   "pilot_s42": {
+    "math": 0.604,
+    "code": 0.192,
+    "med": 0.426,
+    "finqa": 0.218
+   }
+  },
+  "B17_prompt_router": {
+   "config_sha256": "0785517ac6c955dffedf187e897cd6166dd67a13ee6552f336f2d4155224e266",
+   "config": {
+    "kind": "prompt_router",
+    "trained": true,
+    "desc": "learned prompt-level router (mixture likelihood), top-1 expert"
+   },
+   "pilot_s42": {
+    "math": 0.596,
+    "code": 0.198,
+    "med": 0.438,
+    "finqa": 0.218
+   }
+  },
+  "B18_final_mix": {
+   "config_sha256": "93f4dcd3cbdbb3e25fea4aceeafd2cf2853eb33dbc9f1eac1f9bd88e5321bb22",
+   "config": {
+    "kind": "final_mix",
+    "trained": true,
+    "lr": 0.001,
+    "desc": "token-level learned mixture of final hidden states (base+3 experts)"
+   },
+   "pilot_s42": {
+    "math": 0.634,
+    "code": 0.186,
+    "med": 0.42,
+    "finqa": 0.238
+   }
+  },
+  "B8_merge_c0.5": {
+   "config_sha256": "1b54e94ce3f4fe3de61b4021ed8ca48c13246ed502ef640ab4a99bbfe39f09a5",
+   "config": {
+    "kind": "merge",
+    "coefs": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tune_group": "B8",
+    "desc": "task arithmetic: lambda=0.5 * sum of expert Delta W"
+   },
+   "pilot_s42": {
+    "math": 0.624,
+    "code": 0.182,
+    "med": 0.382,
+    "finqa": 0.232
+   }
+  },
+  "B10_expertsteer_P1_e8": {
+   "config_sha256": "5d09bce4f6156e7f56a876dff23d6ec655bb4676eabf38615fefd879f30ab94b",
+   "config": {
+    "kind": "expertsteer",
+    "args": {
+     "P": 1,
+     "eps": 8
+    },
+    "tune_group": "B10",
+    "desc": "ExpertSteer (adapted), domain-routed"
+   },
+   "pilot_s42": {
+    "math": 0.562,
+    "code": 0.19,
+    "med": 0.132,
+    "finqa": 0.318
+   }
+  },
+  "B11_finesteer_l2.5": {
+   "config_sha256": "2a06a355ed5fbd032fcbb88d13a394a58cfd072a05c47f38175593796b058b9a",
+   "config": {
+    "kind": "finesteer",
+    "args": {
+     "strength": 2.5
+    },
+    "tune_group": "B11",
+    "desc": "FineSteer MoSE (adapted)"
+   },
+   "pilot_s42": {
+    "math": 0.464,
+    "code": 0.178,
+    "med": 0.306,
+    "finqa": 0.232
+   }
+  },
+  "B12_ac_k23_replace": {
+   "config_sha256": "781f63342458cbd5be4decfb0e308a199ea4538a39731205450d06dfaf34dee4",
+   "config": {
+    "kind": "ac",
+    "args": {
+     "k": 23,
+     "j": 23,
+     "f": "replace"
+    },
+    "tune_group": "B12",
+    "desc": "Activation communication (domain-routed sender)"
+   },
+   "pilot_s42": {
+    "math": 0.646,
+    "code": 0.2,
+    "med": 0.236,
+    "finqa": 0.266
+   }
+  }
+ },
+ "missing_pilot": [],
+ "selections": {
+  "B8": {
+   "chosen": "B8_merge_c0.5",
+   "dev": {
+    "B8_merge_c0.33": {
+     "math": 0.765,
+     "code": 0.275,
+     "med": 0.345,
+     "macro": 0.46166666666666667
+    },
+    "B8_merge_c0.5": {
+     "math": 0.735,
+     "code": 0.25,
+     "med": 0.445,
+     "macro": 0.4766666666666666
+    },
+    "B8_merge_c0.7": {
+     "math": 0.67,
+     "code": 0.255,
+     "med": 0.48,
+     "macro": 0.4683333333333333
+    },
+    "B8_merge_c1.0": {
+     "math": 0.6,
+     "code": 0.23,
+     "med": 0.52,
+     "macro": 0.45
+    }
+   },
+   "criterion": "max macro dev acc; tiebreak inference cost",
+   "time": "2026-12-19 22:07:54"
+  },
+  "B10": {
+   "chosen": "B10_expertsteer_P1_e8",
+   "dev": {
+    "B10_expertsteer_P1_e4": {
+     "math": 0.595,
+     "code": 0.315,
+     "med": 0.19,
+     "macro": 0.36666666666666664
+    },
+    "B10_expertsteer_P1_e8": {
+     "math": 0.69,
+     "code": 0.275,
+     "med": 0.165,
+     "macro": 0.37666666666666665
+    },
+    "B10_expertsteer_P1_e16": {
+     "math": 0.545,
+     "code": 0.14,
+     "med": 0.085,
+     "macro": 0.25666666666666665
+    },
+    "B10_expertsteer_P3_e4": {
+     "math": 0.64,
+     "code": 0.275,
+     "med": 0.16,
+     "macro": 0.35833333333333334
+    },
+    "B10_expertsteer_P3_e8": {
+     "math": 0.16,
+     "code": 0.19,
+     "med": 0.085,
+     "macro": 0.145
+    },
+    "B10_expertsteer_P3_e16": {
+     "math": 0.01,
+     "code": 0.0,
+     "med": 0.035,
+     "macro": 0.015000000000000001
+    }
+   },
+   "criterion": "max macro dev acc; tiebreak inference cost",
+   "time": "2026-12-19 22:07:54"
+  },
+  "B11": {
+   "chosen": "B11_finesteer_l2.5",
+   "dev": {
+    "B11_finesteer_l1.0": {
+     "math": 0.42,
+     "code": 0.28,
+     "med": 0.22,
+     "macro": 0.30666666666666664
+    },
+    "B11_finesteer_l2.5": {
+     "math": 0.51,
+     "code": 0.225,
+     "med": 0.375,
+     "macro": 0.36999999999999994
+    }
+   },
+   "criterion": "max macro dev acc; tiebreak inference cost",
+   "time": "2026-12-19 22:07:54"
+  },
+  "B12": {
+   "chosen": "B12_ac_k23_replace",
+   "dev": {
+    "B12_ac_k14_replace": {
+     "math": 0.7,
+     "code": 0.295,
+     "med": 0.115,
+     "macro": 0.36999999999999994
+    },
+    "B12_ac_k14_mean": {
+     "math": 0.68,
+     "code": 0.3,
+     "med": 0.1,
+     "macro": 0.36000000000000004
+    },
+    "B12_ac_k23_replace": {
+     "math": 0.775,
+     "code": 0.31,
+     "med": 0.295,
+     "macro": 0.45999999999999996
+    },
+    "B12_ac_k23_mean": {
+     "math": 0.73,
+     "code": 0.3,
+     "med": 0.215,
+     "macro": 0.41500000000000004
+    }
+   },
+   "criterion": "max macro dev acc; tiebreak inference cost",
+   "time": "2026-12-19 22:07:54"
+  }
+ }
+}

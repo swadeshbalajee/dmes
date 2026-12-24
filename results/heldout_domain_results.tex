@@ -1,0 +1,24 @@
+\begin{table}[t]\centering\small\caption{Held-out FinQA numeric answer accuracy.}
+\begin{tabular}{lc}\toprule
+Method & FinQA\\\midrule
+B0 Qwen2.5-1.5B base & 33.7 \\
+B1 Math LoRA & 21.0 \\
+B2 Code LoRA & 19.1 \\
+B3 Med LoRA & 20.5 \\
+B4 1.5B multitask LoRA & 22.0$\pm$0.8 \\
+B5 Qwen2.5-7B base & 62.4 \\
+B6 7B multitask LoRA & 35.7$\pm$2.8 \\
+B7 Oracle domain selection & 21.0 \\
+B8 Task arithmetic & 21.4 \\
+B9 MIXIE (adapted) & 21.7$\pm$0.7 \\
+B10 ExpertSteer (adapted) & 31.4 \\
+B11 FineSteer (adapted) & 24.1$\pm$0.9 \\
+B12 Activation comm. & 27.9 \\
+B13 CALM (adapted) & 22.6$\pm$1.3 \\
+B14 n-Musketeers-SFT & 21.6$\pm$1.7 \\
+B15 Uniform prob. mix & 21.6 \\
+B16 Learned prob. mix & 21.3$\pm$0.2 \\
+B17 Prompt-level router & 20.4$\pm$1.3 \\
+B18 Token-level hidden mix & 21.7$\pm$0.3 \\
+DMES (ours) & 20.5$\pm$0.5 \\
+\bottomrule\end{tabular}\end{table}

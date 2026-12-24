@@ -1,0 +1,285 @@
+{
+ "B8": {
+  "chosen": "B8_merge_c0.5",
+  "dev": {
+   "B8_merge_c0.33": {
+    "math": 0.765,
+    "code": 0.275,
+    "med": 0.345,
+    "macro": 0.46166666666666667
+   },
+   "B8_merge_c0.5": {
+    "math": 0.735,
+    "code": 0.25,
+    "med": 0.445,
+    "macro": 0.4766666666666666
+   },
+   "B8_merge_c0.7": {
+    "math": 0.67,
+    "code": 0.255,
+    "med": 0.48,
+    "macro": 0.4683333333333333
+   },
+   "B8_merge_c1.0": {
+    "math": 0.6,
+    "code": 0.23,
+    "med": 0.52,
+    "macro": 0.45
+   }
+  },
+  "criterion": "max macro dev acc; tiebreak inference cost",
+  "time": "2026-12-19 22:07:54"
+ },
+ "B10": {
+  "chosen": "B10_expertsteer_P1_e8",
+  "dev": {
+   "B10_expertsteer_P1_e4": {
+    "math": 0.595,
+    "code": 0.315,
+    "med": 0.19,
+    "macro": 0.36666666666666664
+   },
+   "B10_expertsteer_P1_e8": {
+    "math": 0.69,
+    "code": 0.275,
+    "med": 0.165,
+    "macro": 0.37666666666666665
+   },
+   "B10_expertsteer_P1_e16": {
+    "math": 0.545,
+    "code": 0.14,
+    "med": 0.085,
+    "macro": 0.25666666666666665
+   },
+   "B10_expertsteer_P3_e4": {
+    "math": 0.64,
+    "code": 0.275,
+    "med": 0.16,
+    "macro": 0.35833333333333334
+   },
+   "B10_expertsteer_P3_e8": {
+    "math": 0.16,
+    "code": 0.19,
+    "med": 0.085,
+    "macro": 0.145
+   },
+   "B10_expertsteer_P3_e16": {
+    "math": 0.01,
+    "code": 0.0,
+    "med": 0.035,
+    "macro": 0.015000000000000001
+   }
+  },
+  "criterion": "max macro dev acc; tiebreak inference cost",
+  "time": "2026-12-19 22:07:54"
+ },
+ "B11": {
+  "chosen": "B11_finesteer_l2.5",
+  "dev": {
+   "B11_finesteer_l1.0": {
+    "math": 0.42,
+    "code": 0.28,
+    "med": 0.22,
+    "macro": 0.30666666666666664
+   },
+   "B11_finesteer_l2.5": {
+    "math": 0.51,
+    "code": 0.225,
+    "med": 0.375,
+    "macro": 0.36999999999999994
+   }
+  },
+  "criterion": "max macro dev acc; tiebreak inference cost",
+  "time": "2026-12-19 22:07:54"
+ },
+ "B12": {
+  "chosen": "B12_ac_k23_replace",
+  "dev": {
+   "B12_ac_k14_replace": {
+    "math": 0.7,
+    "code": 0.295,
+    "med": 0.115,
+    "macro": 0.36999999999999994
+   },
+   "B12_ac_k14_mean": {
+    "math": 0.68,
+    "code": 0.3,
+    "med": 0.1,
+    "macro": 0.36000000000000004
+   },
+   "B12_ac_k23_replace": {
+    "math": 0.775,
+    "code": 0.31,
+    "med": 0.295,
+    "macro": 0.45999999999999996
+   },
+   "B12_ac_k23_mean": {
+    "math": 0.73,
+    "code": 0.3,
+    "med": 0.215,
+    "macro": 0.41500000000000004
+   }
+  },
+  "criterion": "max macro dev acc; tiebreak inference cost",
+  "time": "2026-12-19 22:07:54"
+ },
+ "window": {
+  "chosen": "DMES_late_tok",
+  "dev": {
+   "DMES_mid_tok": {
+    "math": 0.75,
+    "code": 0.235,
+    "med": 0.25,
+    "macro": 0.4116666666666666
+   },
+   "DMES_early_tok": {
+    "math": 0.775,
+    "code": 0.245,
+    "med": 0.28,
+    "macro": 0.43333333333333335
+   },
+   "DMES_late_tok": {
+    "math": 0.72,
+    "code": 0.255,
+    "med": 0.365,
+    "macro": 0.4466666666666666
+   }
+  },
+  "criterion": "max macro dev acc; tiebreak inference cost",
+  "time": "2026-12-20 00:54:42"
+ },
+ "final": {
+  "chosen": "DMES_late_prompt",
+  "dev": {
+   "DMES_late_tok": {
+    "math": 0.72,
+    "code": 0.255,
+    "med": 0.365,
+    "macro": 0.4466666666666666
+   },
+   "DMES_late_shared": {
+    "math": 0.72,
+    "code": 0.25,
+    "med": 0.375,
+    "macro": 0.4483333333333333
+   },
+   "DMES_late_prompt": {
+    "math": 0.725,
+    "code": 0.275,
+    "med": 0.37,
+    "macro": 0.4566666666666667
+   }
+  },
+  "criterion": "max macro dev acc; tiebreak inference cost",
+  "time": "2026-12-20 01:39:56"
+ },
+ "r2": {
+  "chosen": "R2_po_late_prompt",
+  "dev": {
+   "R2_po_late_prompt": {
+    "math": 0.79,
+    "code": 0.34,
+    "med": 0.5,
+    "macro": 0.5433333333333333
+   },
+   "R2_po_late_tok": {
+    "math": 0.745,
+    "code": 0.32,
+    "med": 0.46,
+    "macro": 0.5083333333333333
+   },
+   "R2_po_mid_prompt": {
+    "math": 0.77,
+    "code": 0.255,
+    "med": 0.215,
+    "macro": 0.41333333333333333
+   },
+   "R2_po_deep_prompt": {
+    "math": 0.76,
+    "code": 0.29,
+    "med": 0.34,
+    "macro": 0.4633333333333334
+   },
+   "R2_po_spread_prompt": {
+    "math": 0.77,
+    "code": 0.25,
+    "med": 0.385,
+    "macro": 0.4683333333333333
+   },
+   "R2_po_spread6_prompt": {
+    "math": 0.785,
+    "code": 0.24,
+    "med": 0.175,
+    "macro": 0.39999999999999997
+   },
+   "R2_full_np_prompt": {
+    "math": 0.725,
+    "code": 0.265,
+    "med": 0.355,
+    "macro": 0.4483333333333333
+   },
+   "R2_decay16_prompt": {
+    "math": 0.765,
+    "code": 0.285,
+    "med": 0.455,
+    "macro": 0.5016666666666667
+   },
+   "R2_decay64_prompt": {
+    "math": 0.74,
+    "code": 0.25,
+    "med": 0.415,
+    "macro": 0.4683333333333333
+   },
+   "R2_decay64_np_prompt": {
+    "math": 0.745,
+    "code": 0.255,
+    "med": 0.425,
+    "macro": 0.47500000000000003
+   },
+   "R2_decay16_tok": {
+    "math": 0.71,
+    "code": 0.265,
+    "med": 0.45,
+    "macro": 0.47500000000000003
+   },
+   "R2_po_np_prompt": {
+    "math": 0.785,
+    "code": 0.325,
+    "med": 0.5,
+    "macro": 0.5366666666666667
+   },
+   "R2_po_w1820": {
+    "math": 0.77,
+    "code": 0.335,
+    "med": 0.455,
+    "macro": 0.52
+   },
+   "R2_po_w2022": {
+    "math": 0.785,
+    "code": 0.3,
+    "med": 0.48,
+    "macro": 0.5216666666666666
+   },
+   "R2_po_w1721": {
+    "math": 0.785,
+    "code": 0.33,
+    "med": 0.495,
+    "macro": 0.5366666666666666
+   },
+   "R2_po_late_shared": {
+    "math": 0.77,
+    "code": 0.325,
+    "med": 0.47,
+    "macro": 0.5216666666666666
+   },
+   "R2_po_late_scale": {
+    "math": 0.785,
+    "code": 0.335,
+    "med": 0.495,
+    "macro": 0.5383333333333334
+   }
+  },
+  "criterion": "max macro dev acc; tiebreak inference cost",
+  "time": "2026-12-22 09:05:20"
+ }
+}

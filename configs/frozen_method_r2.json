@@ -1,0 +1,134 @@
+{
+ "time": "2026-12-22 09:05:20",
+ "chosen_dev_tag": "R2_po_late_prompt",
+ "config": {
+  "kind": "dmes",
+  "trained": true,
+  "lr": 0.001,
+  "args": {
+   "layers": [
+    19,
+    20,
+    21
+   ],
+   "routing": "prompt",
+   "prompt_only": true
+  },
+  "desc": "round 2: prompt-only steering (trained matched), layers [19, 20, 21], prompt-level routing"
+ },
+ "selection": {
+  "chosen": "R2_po_late_prompt",
+  "dev": {
+   "R2_po_late_prompt": {
+    "math": 0.79,
+    "code": 0.34,
+    "med": 0.5,
+    "macro": 0.5433333333333333
+   },
+   "R2_po_late_tok": {
+    "math": 0.745,
+    "code": 0.32,
+    "med": 0.46,
+    "macro": 0.5083333333333333
+   },
+   "R2_po_mid_prompt": {
+    "math": 0.77,
+    "code": 0.255,
+    "med": 0.215,
+    "macro": 0.41333333333333333
+   },
+   "R2_po_deep_prompt": {
+    "math": 0.76,
+    "code": 0.29,
+    "med": 0.34,
+    "macro": 0.4633333333333334
+   },
+   "R2_po_spread_prompt": {
+    "math": 0.77,
+    "code": 0.25,
+    "med": 0.385,
+    "macro": 0.4683333333333333
+   },
+   "R2_po_spread6_prompt": {
+    "math": 0.785,
+    "code": 0.24,
+    "med": 0.175,
+    "macro": 0.39999999999999997
+   },
+   "R2_full_np_prompt": {
+    "math": 0.725,
+    "code": 0.265,
+    "med": 0.355,
+    "macro": 0.4483333333333333
+   },
+   "R2_decay16_prompt": {
+    "math": 0.765,
+    "code": 0.285,
+    "med": 0.455,
+    "macro": 0.5016666666666667
+   },
+   "R2_decay64_prompt": {
+    "math": 0.74,
+    "code": 0.25,
+    "med": 0.415,
+    "macro": 0.4683333333333333
+   },
+   "R2_decay64_np_prompt": {
+    "math": 0.745,
+    "code": 0.255,
+    "med": 0.425,
+    "macro": 0.47500000000000003
+   },
+   "R2_decay16_tok": {
+    "math": 0.71,
+    "code": 0.265,
+    "med": 0.45,
+    "macro": 0.47500000000000003
+   },
+   "R2_po_np_prompt": {
+    "math": 0.785,
+    "code": 0.325,
+    "med": 0.5,
+    "macro": 0.5366666666666667
+   },
+   "R2_po_w1820": {
+    "math": 0.77,
+    "code": 0.335,
+    "med": 0.455,
+    "macro": 0.52
+   },
+   "R2_po_w2022": {
+    "math": 0.785,
+    "code": 0.3,
+    "med": 0.48,
+    "macro": 0.5216666666666666
+   },
+   "R2_po_w1721": {
+    "math": 0.785,
+    "code": 0.33,
+    "med": 0.495,
+    "macro": 0.5366666666666666
+   },
+   "R2_po_late_shared": {
+    "math": 0.77,
+    "code": 0.325,
+    "med": 0.47,
+    "macro": 0.5216666666666666
+   },
+   "R2_po_late_scale": {
+    "math": 0.785,
+    "code": 0.335,
+    "med": 0.495,
+    "macro": 0.5383333333333334
+   }
+  },
+  "criterion": "max macro dev acc; tiebreak inference cost",
+  "time": "2026-12-22 09:05:20"
+ },
+ "seeds": [
+  42,
+  123,
+  456
+ ],
+ "confirmation": "fresh confirmation set (data/splits/*_fresh.jsonl, never used before) + original test sets (seen at the end of round 1)"
+}
